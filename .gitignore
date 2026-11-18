@@ -17,3 +17,6 @@ logs
 
 # Local env files with real values (template: server/.env.example)
 .env
+
+# TypeScript build output
+dist/
