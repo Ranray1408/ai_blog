@@ -5,6 +5,7 @@ import { ThemeProvider } from '@emotion/react';
 import store from '@/store/store';
 import theme from '@/styles/theme';
 import App from './App';
+import '@/styles/global.css';
 
 // Same providers as client/app/layout.tsx
 ReactDOM.createRoot(document.getElementById('root')!).render(

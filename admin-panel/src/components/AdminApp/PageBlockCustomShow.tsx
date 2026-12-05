@@ -94,7 +94,7 @@ const EditableBlock: React.FC<EditableBlockProps> = ({ blockData, apiUrl }) => {
 	};
 
 	return (
-		<div style={{ maxWidth: '1600px', width: '100%', margin: '0 auto' }}>
+		<div style={{ maxWidth: '800px', width: '100%', margin: '0 auto' }}>
 			<div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '20px', marginBottom: '40px' }}>
 				<h3>Block key: {blockData.block_key}</h3>
 				<h3>Block ID: {blockData.id}</h3>
@@ -146,7 +146,7 @@ const BlockDataFields: React.FC<BlockDataFieldsProps> = ({ blockData, onChange }
 		return (
 			<div className="fields-container">
 				{entries.map(([key, value]) => (
-					<div className="field-item" key={key} style={{ marginBottom: '1rem' }}>
+					<div className="field-item" key={key} style={{ marginBottom: '0.5rem' }}>
 						<label style={{ fontWeight: 'bold', display: 'block', marginBottom: '4px' }}>{key}:</label>
 						<BlockDataFields blockData={value} onChange={(val) => handleObjectFieldChange(key, val)} />
 					</div>
@@ -170,10 +170,10 @@ const generateStyle = (count: number): React.CSSProperties => {
 	return {
 		display: 'grid',
 		gridTemplateColumns: `repeat(${cols}, 1fr)`,
-		gap: '1rem',
+		gap: '0.75rem',
 		justifyItems: 'stretch',
 		alignItems: 'start',
-		marginBottom: '1rem',
+		marginBottom: '0.5rem',
 	};
 };
 
