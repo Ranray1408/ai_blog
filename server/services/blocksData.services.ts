@@ -1,11 +1,14 @@
-const pool = require('../db');
+
+import pool from '../db';
+import { PageBlock } from '../types/pageBlock';
+import { logAndThrow } from '../utils/errors';
 
 
-exports.getBlockContent = async (blockName) => {
-	if (!blockName) throw new Error('Empty block name');;
+export async function getBlockContent(blockName: string): Promise<unknown> {
+	if (!blockName) throw new Error('Empty block name');
 
 	try {
-		const blocksData = await pool.query(
+		const blocksData = await pool.query<Pick<PageBlock, 'data'>>(
 			'SELECT data FROM page_blocks WHERE block_key=$1',
 			[blockName]
 		);
@@ -16,17 +19,16 @@ exports.getBlockContent = async (blockName) => {
 
 		return blocksData.rows[0].data;
 	} catch (error) {
-		console.error('Error in getBlockContent:', error.message);
-		throw error;
+		logAndThrow(error, 'getBlockContent');
 	}
 }
 
 
-exports.getBlockContentAdmin = async (blockName) => {
-	if (!blockName) throw new Error('Empty block name');;
+export async function getBlockContentAdmin(blockName: string): Promise<PageBlock[]> {
+	if (!blockName) throw new Error('Empty block name');
 
 	try {
-		const blocksData = await pool.query(
+		const blocksData = await pool.query<PageBlock>(
 			'SELECT * FROM page_blocks WHERE block_key=$1',
 			[blockName]
 		);
@@ -37,17 +39,16 @@ exports.getBlockContentAdmin = async (blockName) => {
 
 		return blocksData.rows;
 	} catch (error) {
-		console.error('Error in getBlockContent:', error.message);
-		throw error;
+		logAndThrow(error, 'getBlockContentAdmin');
 	}
 }
 
-exports.setBlockContentAdmin = async (blockName, newBlockData) => {
+export async function setBlockContentAdmin(blockName: string, newBlockData: PageBlock['data']): Promise<PageBlock> {
 	if (!blockName) throw new Error('Empty block name');
 	if (!newBlockData) throw new Error('No new data provided');
 
 	try {
-		const updateResult = await pool.query(
+		const updateResult = await pool.query<PageBlock>(
 			`UPDATE page_blocks
 			 SET data = $1
 			 WHERE block_key = $2
@@ -61,7 +62,6 @@ exports.setBlockContentAdmin = async (blockName, newBlockData) => {
 
 		return updateResult.rows[0];
 	} catch (error) {
-		console.error('Error in setBlockContentAdmin:', error.message);
-		throw error;
+		logAndThrow(error, 'setBlockContentAdmin');
 	}
 };

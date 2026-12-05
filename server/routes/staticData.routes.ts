@@ -1,7 +1,7 @@
-const express = require('express');
-const controllerGetBlockData = require('../controllers/blocksData.controller');
+import { Router, Request, Response } from 'express';
+import { getBlockData, getBlockDataAdmin, setBlockDataAdmin } from '../controllers/blocksData.controller';
 
-const router = express.Router();
+const router = Router();
 
 const getApisData = [
 	{ apiName: '/header', blockKey: 'header_data' },
@@ -18,19 +18,19 @@ const getApisData = [
 ];
 
 getApisData.forEach(({ apiName, blockKey }) => {
-	router.get(apiName, (req, res) => {
-		controllerGetBlockData.getBlockData(req, res, blockKey);
+	router.get(apiName, (req: Request, res: Response) => {
+		getBlockData(req, res, blockKey);
 	});
 
 	const adminPath = `${apiName}/adminData`;
 
-	router.get(adminPath, (req, res) => {
-		controllerGetBlockData.getBlockDataAdmin(req, res, blockKey);
+	router.get(adminPath, (req: Request, res: Response) => {
+		getBlockDataAdmin(req, res, blockKey);
 	});
 
-	router.post(adminPath, (req, res) => {
-		controllerGetBlockData.setBlockDataAdmin(req, res, blockKey);
+	router.post(adminPath, (req: Request, res: Response) => {
+		setBlockDataAdmin(req, res, blockKey);
 	});
 });
 
-module.exports = router;
+export default router;

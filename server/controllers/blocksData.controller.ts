@@ -1,6 +1,7 @@
-const { getBlockContent, getBlockContentAdmin, setBlockContentAdmin } = require("../services/blocksData.services")
+import { getBlockContent, getBlockContentAdmin, setBlockContentAdmin } from '../services/blocksData.services';
+import { Request, Response } from 'express';
 
-exports.getBlockData = async (req, res, blockKey) => {
+export async function getBlockData(req: Request, res: Response, blockKey: string): Promise<void> {
 	try {
 		const data = await getBlockContent(blockKey);
 
@@ -11,7 +12,7 @@ exports.getBlockData = async (req, res, blockKey) => {
 	}
 };
 
-exports.getBlockDataAdmin = async (req, res, blockKey) => {
+export async function getBlockDataAdmin(req: Request, res: Response, blockKey: string): Promise<void> {
 	try {
 		const dataRow = await getBlockContentAdmin(blockKey);
 		const total = dataRow.length;
@@ -26,20 +27,20 @@ exports.getBlockDataAdmin = async (req, res, blockKey) => {
 	}
 };
 
-exports.setBlockDataAdmin = async (req, res) => {
+export async function setBlockDataAdmin(req: Request, res: Response, blockKey: string): Promise<void> {
 	try {
-		const blockKey = req.body.block_key;
 		const newBlockData = req.body.data;
 
 		if (!blockKey || !newBlockData) {
-			return res.status(400).json({ success: false, message: 'Missing blockKey or data' });
+			res.status(400).json({ success: false, message: 'Missing data' });
+			return;
 		}
 
 		await setBlockContentAdmin(blockKey, newBlockData);
 
-		return res.status(200).json({ success: true, message: 'Block data updated successfully' });
+		res.status(200).json({ success: true, message: 'Block data updated successfully' });
 	} catch (error) {
-		console.error('Error in setBlockDataAdmin controller:', error.message);
-		return res.status(500).json({ success: false, message: 'Failed to update block data' });
+		console.error('Error in setBlockDataAdmin controller:', error);
+		res.status(500).json({ success: false, message: 'Failed to update block data' });
 	}
 };
